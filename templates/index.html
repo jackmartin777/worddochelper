@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Document Formatter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Word Document Formatter</h1>
+            <p class="subtitle">Upload your Word document and tell us how you want it formatted</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <form id="formatForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="specs">Formatting Specifications</label>
+                        <textarea
+                            id="specs"
+                            name="specs"
+                            rows="4"
+                            placeholder="Example: Make it 12pt Times New Roman, double spaced, with 1 inch margins and justified text"
+                            required
+                        ></textarea>
+                        <small class="helper-text">Describe your formatting requirements in plain English</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">Upload Word Document (.docx)</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="file" name="file" accept=".docx" required>
+                            <span class="file-name">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Format Document</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+
+                <div id="result" style="display: none;">
+                    <div class="success-message">
+                        <h3>Document Formatted Successfully!</h3>
+                        <div id="appliedFormatting"></div>
+                        <button class="btn-secondary" id="downloadBtn">Download Formatted Document</button>
+                    </div>
+                </div>
+
+                <div id="error" style="display: none;">
+                    <div class="error-message">
+                        <h3>Error</h3>
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="examples">
+                <h3>Example Formatting Specifications</h3>
+                <div class="example-grid">
+                    <div class="example-card" onclick="fillExample(this)">
+                        <p>12pt Times New Roman, double spaced, 1 inch margins, justified</p>
+                    </div>
+                    <div class="example-card" onclick="fillExample(this)">
+                        <p>14pt Arial, single spaced, centered text</p>
+                    </div>
+                    <div class="example-card" onclick="fillExample(this)">
+                        <p>11pt Calibri, 1.5 line spacing, bold text, left aligned</p>
+                    </div>
+                    <div class="example-card" onclick="fillExample(this)">
+                        <p>13pt Georgia, double spaced, italic, 1.5 inch margins</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Supported formatting: Font size, Font name (Arial, Calibri, Times New Roman, Georgia, etc.), Line spacing, Alignment, Bold, Italic, Margins</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
